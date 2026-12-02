@@ -49,6 +49,7 @@ function formaterPrix(montant) {
 
 // Retrouve un produit à partir de son numéro
 function trouverProduit(id) {
+  const id = Number(id);
   return produits.find(function (produit) {
     return produit.id === id;
   });
@@ -118,9 +119,7 @@ function ajouterAuPanier(id) {
 
 // Retire complètement un produit du panier
 function retirerDuPanier(id) {
-  panier = panier.filter(function (l) {
-    return l.id === id;
-  });
+  panier = panier.filter(p=> p.id !== id);
 
   afficherPanier();
 }
@@ -128,15 +127,16 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  afficherPanier();
 }
 
 // Calcule le total à payer
 function calculerTotal() {
   let total = 0;
 
-  panier.forEach(function (ligne) {
-    const produit = trouverProduit(ligne.id);
-    total = produit.prix * ligne.quantite;
+  panier.forEach(function (produit) {
+    const produit = trouverProduit(produit.id);
+    total += produit.prix * produit.quantite;
   });
 
   return total;
@@ -148,6 +148,7 @@ function compterArticles() {
 
   panier.forEach(function (ligne) {
     nombre = nombre + 1;
+    count += produit.quantite;
   });
 
   return nombre;
