@@ -248,5 +248,5 @@ boutonVider.addEventListener("click", viderPanier);
 // ---------- 6. Démarrage ----------
 
 afficherCompteursFiltres();
-afficherProduits();
+afficherProduits(produits);
 afficherPanier();
